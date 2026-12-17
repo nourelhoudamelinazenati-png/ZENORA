@@ -138,15 +138,47 @@
     questionInput.value=btn.dataset.prompt;
     questionInput.focus();
   }));
-  document.getElementById('askBtn').addEventListener('click',()=>{
-    const q=questionInput.value.trim();
-    const answer=document.getElementById('answer');
-    if(!q){answer.textContent='اكتبي سؤالك أولاً حتى نبدأ.';return;}
-    answer.textContent=aiMode==='language'
-      ? 'وصل طلبك إلى مساحة مدرّب اللغات: «'+q+'». هذه تجربة للواجهة فقط؛ سنفعّل الإجابات والتصحيح والتمارين عند ربط خدمة الذكاء الاصطناعي الآمنة.'
-      : 'وصل سؤالك إلى المساعد الشامل: «'+q+'». هذه تجربة للواجهة فقط؛ سنفعّل الإجابات الذكية عند ربط الخدمة الخلفية الآمنة.';
-  });
-  function demoAlert(){alert('هذا القسم نموذج توضيحي، وستُضاف وظائفه في مرحلة لاحقة.');}
-</script>
-</body>
-</html>
+const API_URL = "https://zenora-backend-k01z.onrender.com";
+
+document.getElementById('askBtn').addEventListener('click', async () => {
+  const q = questionInput.value.trim();
+  const answer = document.getElementById('answer');
+  const button = document.getElementById('askBtn');
+
+  if (!q) {
+    answer.textContent = "اكتبي سؤالك أولاً.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "جارٍ الاتصال...";
+  answer.textContent = "ZENORA تتصل بالخادم...";
+
+  try {
+    const response = await fetch(`${API_URL}/api/chat`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: q,
+        mode: aiMode
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      answer.textContent = data.message || data.error || "الخدمة غير مفعّلة بعد.";
+      return;
+    }
+
+    answer.textContent = data.reply || data.message || "تم استلام طلبك.";
+
+  } catch (error) {
+    answer.textContent = "تعذر الاتصال بالخادم. حاولي مرة أخرى.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "إرسال";
+  }
+});
