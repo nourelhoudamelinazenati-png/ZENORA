@@ -77,14 +77,24 @@
   </section>
 
   <section id="ai">
-    <div class="section-head"><div><h2>🤖 ZENORA AI</h2><p>واجهة أولية لمساعد التعلّم — ليست متصلة حالياً بنموذج ذكاء اصطناعي.</p></div></div>
+    <div class="section-head"><div><h2>🤖 ZENORA AI</h2><p>مساعد شامل، مع مساحة متخصصة لتعلّم اللغات.</p></div></div>
     <div class="panel">
-      <h3>مساعد ZENORA التجريبي</h3>
-      <label for="question">اكتب موضوعاً تريد التعلّم عنه</label>
-      <input class="field" id="question" placeholder="مثلاً: أريد تعلّم كلمات إنجليزية جديدة">
-      <button class="btn gold" id="askBtn">إرسال</button>
-      <div class="result" id="answer" aria-live="polite">مرحباً! اكتب موضوعاً، وسأعرض لك رسالة تجريبية توضح شكل المساعد.</div>
-      <p class="notice">لإضافة ذكاء اصطناعي حقيقي، سنحتاج لاحقاً إلى خدمة خلفية آمنة ومفتاح API محفوظ على الخادم، وليس داخل هذا الملف العام.</p>
+      <h3>اختاري طريقة المساعدة</h3>
+      <div class="chips" id="aiModes">
+        <button class="chip active" data-mode="general">المساعد الشامل</button>
+        <button class="chip" data-mode="language">مدرّب اللغات</button>
+      </div>
+      <p class="muted" id="modeDescription">اسألي عن الدراسة، الأفكار، المشاريع، التسويق أو المهارات.</p>
+      <label for="question">ما الذي تريدين المساعدة فيه؟</label>
+      <input class="field" id="question" placeholder="مثلاً: ساعدني في تنظيم فكرة مشروعي">
+      <div class="chips" id="promptIdeas">
+        <button class="chip" data-prompt="ساعدني في تطوير فكرة مشروع صغير">تطوير مشروع</button>
+        <button class="chip" data-prompt="اقترح لي خطة لتعلّم الإنجليزية">تعلّم الإنجليزية</button>
+        <button class="chip" data-prompt="اشرح لي كيف أكتب سيرة ذاتية">كتابة سيرة ذاتية</button>
+      </div>
+      <button class="btn gold" id="askBtn" style="margin-top:14px">إرسال</button>
+      <div class="result" id="answer" aria-live="polite">مرحباً بك في ZENORA AI. اختاري نوع المساعدة واكتبي سؤالك.</div>
+      <p class="notice">تنبيه: هذه واجهة تجريبية تفاعلية وليست متصلة بعد بذكاء اصطناعي حقيقي. سنضيف الاتصال الآمن عبر خادم خلفي لاحقاً، ولن نضع أي مفتاح API في ملف GitHub العام.</p>
     </div>
   </section>
 </main>
@@ -109,9 +119,32 @@
     const cards=[['التحية','Hello = مرحباً<br>Good morning = صباح الخير<br>Thank you = شكراً'],['التعارف','What is your name? = ما اسمك؟<br>Nice to meet you = سعيد بلقائك<br>I am from… = أنا من…'],['الحياة اليومية','Today = اليوم<br>Tomorrow = غداً<br>Every day = كل يوم']];
     const c=cards[Math.floor(Math.random()*cards.length)];document.getElementById('lessonTitle').textContent='الإنجليزية — '+c[0];document.getElementById('lessonText').innerHTML=c[1];
   });
+  let aiMode='general';
+  const modeDescription=document.getElementById('modeDescription');
+  const questionInput=document.getElementById('question');
+  document.querySelectorAll('#aiModes .chip').forEach(btn=>btn.addEventListener('click',()=>{
+    document.querySelectorAll('#aiModes .chip').forEach(x=>x.classList.remove('active'));
+    btn.classList.add('active');
+    aiMode=btn.dataset.mode;
+    if(aiMode==='language'){
+      modeDescription.textContent='تدرّبي على المفردات والقواعد والكتابة والمحادثة باللغات المختلفة.';
+      questionInput.placeholder='مثلاً: اختبرني في مفردات اللغة الإنجليزية';
+    }else{
+      modeDescription.textContent='اسألي عن الدراسة، الأفكار، المشاريع، التسويق أو المهارات.';
+      questionInput.placeholder='مثلاً: ساعدني في تنظيم فكرة مشروعي';
+    }
+  }));
+  document.querySelectorAll('#promptIdeas .chip').forEach(btn=>btn.addEventListener('click',()=>{
+    questionInput.value=btn.dataset.prompt;
+    questionInput.focus();
+  }));
   document.getElementById('askBtn').addEventListener('click',()=>{
-    const q=document.getElementById('question').value.trim();
-    document.getElementById('answer').textContent=q?'شكراً على سؤالك عن «'+q+'». هذه تجربة أولية للواجهة. عند ربط خدمة الذكاء الاصطناعي الآمنة ستظهر هنا إجابة مخصصة.':'اكتب موضوعاً أولاً حتى نبدأ.';
+    const q=questionInput.value.trim();
+    const answer=document.getElementById('answer');
+    if(!q){answer.textContent='اكتبي سؤالك أولاً حتى نبدأ.';return;}
+    answer.textContent=aiMode==='language'
+      ? 'وصل طلبك إلى مساحة مدرّب اللغات: «'+q+'». هذه تجربة للواجهة فقط؛ سنفعّل الإجابات والتصحيح والتمارين عند ربط خدمة الذكاء الاصطناعي الآمنة.'
+      : 'وصل سؤالك إلى المساعد الشامل: «'+q+'». هذه تجربة للواجهة فقط؛ سنفعّل الإجابات الذكية عند ربط الخدمة الخلفية الآمنة.';
   });
   function demoAlert(){alert('هذا القسم نموذج توضيحي، وستُضاف وظائفه في مرحلة لاحقة.');}
 </script>
