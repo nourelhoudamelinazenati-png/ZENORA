@@ -5,180 +5,786 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101018">
   <title>ZENORA | Connect • Discover • Grow</title>
+
   <style>
-    :root{--bg:#0b0b11;--panel:#171622;--panel2:#201d2d;--gold:#dfbd70;--gold2:#f0d99c;--purple:#8d70bd;--text:#f6f2eb;--muted:#aaa5b5;--line:#373142;--blue:#7797d8}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 0%,#21182e 0,transparent 35%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
-    button,input,select{font:inherit}button{cursor:pointer}.container{width:min(1160px,92%);margin:auto}
-    header{position:sticky;top:0;z-index:10;background:#101018ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-    .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-size:26px;font-weight:900;letter-spacing:2px;color:var(--gold);text-decoration:none}.tag{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;text-align:center;margin-top:-7px}
-    .links{display:flex;gap:7px;flex-wrap:wrap}.links a,.btn{border:1px solid var(--line);border-radius:11px;padding:9px 15px;color:var(--text);background:#242131;text-decoration:none;font-size:13px}.links a:hover,.btn:hover{border-color:var(--gold);color:var(--gold2)}.btn.gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#17131b;border:0;font-weight:bold}.btn.outline{background:transparent}
-    .hero{margin:28px auto 30px;padding:70px 7%;border:1px solid #68563c;border-radius:28px;background:linear-gradient(110deg,#181521,#211a2c 65%,#17151f);position:relative;overflow:hidden}.hero:before{content:"Z";position:absolute;left:5%;top:-85px;font-size:330px;font-weight:900;color:#ffffff08;pointer-events:none}.eyebrow{display:inline-block;border:1px solid #806a44;border-radius:30px;padding:4px 14px;color:var(--gold2);font-size:12px}.hero h1{font-size:clamp(34px,5vw,62px);line-height:1.25;margin:15px 0}.hero h1 span{color:var(--gold)}.hero p{color:#c7c1ce;max-width:720px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-    section{padding:28px 0 38px;scroll-margin-top:90px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:18px}.section-head h2{margin:0;font-size:27px}.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:linear-gradient(145deg,#1b1925,#14131b);border:1px solid var(--line);border-radius:18px;padding:22px;min-height:180px}.card .icon{font-size:28px}.card h3{margin:8px 0 4px;color:var(--gold2)}.card p{margin:0 0 14px;color:var(--muted);font-size:14px}.card .btn{display:inline-block}
-    .learn-box,.ai-box{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}.panel h3{margin-top:0;color:var(--gold2)}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);border-radius:30px;padding:7px 13px;color:var(--text);background:#211e2b}.chip.active{background:#3a2e47;border-color:var(--gold);color:var(--gold2)}
-    .field{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:#0f0e15;color:var(--text);margin:7px 0 12px}.result{background:#100f17;border:1px solid var(--line);border-radius:12px;padding:13px;color:#d8d1df;min-height:52px;margin-top:12px}
-    .market-card{min-height:155px}.badge{font-size:11px;color:var(--gold);border:1px solid #68563c;border-radius:20px;padding:3px 9px;display:inline-block}.muted{color:var(--muted)}.notice{font-size:12px;color:var(--muted);margin-top:12px}
-    footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:12px;text-align:center}.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:20px;z-index:30}.modal.show{display:flex}.modal-box{width:min(430px,100%);background:#1a1823;border:1px solid var(--gold);border-radius:18px;padding:24px}.modal-box h3{margin-top:0;color:var(--gold2)}.close{float:left;background:none;border:0;color:var(--text);font-size:22px}
-    @media(max-width:800px){.nav{padding:12px 0;flex-wrap:wrap}.links{order:3;width:100%;justify-content:center}.grid{grid-template-columns:1fr 1fr}.hero{padding:45px 7%}.learn-box,.ai-box{grid-template-columns:1fr}}
-    @media(max-width:520px){.grid{grid-template-columns:1fr}.hero h1{font-size:34px}.section-head{align-items:start;flex-direction:column}.brand{font-size:22px}}
+    :root{
+      --bg:#0b0b11;
+      --panel:#171622;
+      --panel2:#201d2d;
+      --gold:#dfbd70;
+      --gold2:#f0d99c;
+      --purple:#8d70bd;
+      --text:#f6f2eb;
+      --muted:#aaa5b5;
+      --line:#373142;
+      --blue:#7797d8
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background:radial-gradient(circle at 80% 0%,#21182e 0,transparent 35%),var(--bg);
+      color:var(--text);
+      font-family:Tahoma,Arial,sans-serif;
+      line-height:1.7
+    }
+
+    button,input,select{font:inherit}
+    button{cursor:pointer}
+    button:disabled{opacity:.6;cursor:not-allowed}
+    .container{width:min(1160px,92%);margin:auto}
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:10;
+      background:#101018ed;
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--line)
+    }
+
+    .nav{
+      min-height:76px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px
+    }
+
+    .brand{
+      font-size:26px;
+      font-weight:900;
+      letter-spacing:2px;
+      color:var(--gold);
+      text-decoration:none
+    }
+
+    .tag{
+      display:block;
+      color:var(--muted);
+      font-size:9px;
+      letter-spacing:2px;
+      text-align:center;
+      margin-top:-7px
+    }
+
+    .links{display:flex;gap:7px;flex-wrap:wrap}
+
+    .links a,.btn{
+      border:1px solid var(--line);
+      border-radius:11px;
+      padding:9px 15px;
+      color:var(--text);
+      background:#242131;
+      text-decoration:none;
+      font-size:13px
+    }
+
+    .links a:hover,.btn:hover{
+      border-color:var(--gold);
+      color:var(--gold2)
+    }
+
+    .btn.gold{
+      background:linear-gradient(135deg,var(--gold2),var(--gold));
+      color:#17131b;
+      border:0;
+      font-weight:bold
+    }
+
+    .btn.outline{background:transparent}
+
+    .hero{
+      margin:28px auto 30px;
+      padding:70px 7%;
+      border:1px solid #68563c;
+      border-radius:28px;
+      background:linear-gradient(110deg,#181521,#211a2c 65%,#17151f);
+      position:relative;
+      overflow:hidden
+    }
+
+    .hero:before{
+      content:"Z";
+      position:absolute;
+      left:5%;
+      top:-85px;
+      font-size:330px;
+      font-weight:900;
+      color:#ffffff08;
+      pointer-events:none
+    }
+
+    .eyebrow{
+      display:inline-block;
+      border:1px solid #806a44;
+      border-radius:30px;
+      padding:4px 14px;
+      color:var(--gold2);
+      font-size:12px
+    }
+
+    .hero h1{
+      font-size:clamp(34px,5vw,62px);
+      line-height:1.25;
+      margin:15px 0
+    }
+
+    .hero h1 span{color:var(--gold)}
+    .hero p{color:#c7c1ce;max-width:720px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+
+    section{padding:28px 0 38px;scroll-margin-top:90px}
+
+    .section-head{
+      display:flex;
+      align-items:end;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:18px
+    }
+
+    .section-head h2{margin:0;font-size:27px}
+    .section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:15px
+    }
+
+    .card{
+      background:linear-gradient(145deg,#1b1925,#14131b);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:22px;
+      min-height:180px
+    }
+
+    .card .icon{font-size:28px}
+    .card h3{margin:8px 0 4px;color:var(--gold2)}
+    .card p{margin:0 0 14px;color:var(--muted);font-size:14px}
+    .card .btn{display:inline-block}
+
+    .learn-box,.ai-box{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px
+    }
+
+    .panel{
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:22px
+    }
+
+    .panel h3{margin-top:0;color:var(--gold2)}
+
+    .chips{display:flex;gap:8px;flex-wrap:wrap}
+
+    .chip{
+      border:1px solid var(--line);
+      border-radius:30px;
+      padding:7px 13px;
+      color:var(--text);
+      background:#211e2b
+    }
+
+    .chip.active{
+      background:#3a2e47;
+      border-color:var(--gold);
+      color:var(--gold2)
+    }
+
+    .field{
+      width:100%;
+      padding:12px 14px;
+      border:1px solid var(--line);
+      border-radius:11px;
+      background:#0f0e15;
+      color:var(--text);
+      margin:7px 0 12px
+    }
+
+    .field:focus{
+      outline:1px solid var(--gold);
+      border-color:var(--gold)
+    }
+
+    .result{
+      background:#100f17;
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:13px;
+      color:#d8d1df;
+      min-height:52px;
+      margin-top:12px;
+      white-space:pre-wrap;
+      overflow-wrap:anywhere
+    }
+
+    .market-card{min-height:155px}
+    .badge{
+      font-size:11px;
+      color:var(--gold);
+      border:1px solid #68563c;
+      border-radius:20px;
+      padding:3px 9px;
+      display:inline-block
+    }
+
+    .muted{color:var(--muted)}
+    .notice{font-size:12px;color:var(--muted);margin-top:12px}
+
+    footer{
+      border-top:1px solid var(--line);
+      padding:28px 0;
+      color:var(--muted);
+      font-size:12px;
+      text-align:center
+    }
+
+    .modal{
+      position:fixed;
+      inset:0;
+      background:#000b;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      z-index:30
+    }
+
+    .modal.show{display:flex}
+
+    .modal-box{
+      width:min(430px,100%);
+      background:#1a1823;
+      border:1px solid var(--gold);
+      border-radius:18px;
+      padding:24px
+    }
+
+    .modal-box h3{margin-top:0;color:var(--gold2)}
+    .close{
+      float:left;
+      background:none;
+      border:0;
+      color:var(--text);
+      font-size:22px
+    }
+
+    @media(max-width:800px){
+      .nav{padding:12px 0;flex-wrap:wrap}
+      .links{order:3;width:100%;justify-content:center}
+      .grid{grid-template-columns:1fr 1fr}
+      .hero{padding:45px 7%}
+      .learn-box,.ai-box{grid-template-columns:1fr}
+    }
+
+    @media(max-width:520px){
+      .grid{grid-template-columns:1fr}
+      .hero h1{font-size:34px}
+      .section-head{align-items:start;flex-direction:column}
+      .brand{font-size:22px}
+    }
   </style>
 </head>
+
 <body>
+
 <header>
   <div class="container nav">
-    <a class="brand" href="#home">ZENORA<span class="tag">CONNECT • DISCOVER • GROW</span></a>
+    <a class="brand" href="#home">
+      ZENORA
+      <span class="tag">CONNECT • DISCOVER • GROW</span>
+    </a>
+
     <nav class="links" aria-label="القائمة الرئيسية">
-      <a href="#home">الرئيسية</a><a href="#learn">التعلّم</a><a href="#market">السوق</a><a href="#business">الأعمال</a><a href="#ai">المساعد الذكي</a>
+      <a href="#home">الرئيسية</a>
+      <a href="#learn">التعلّم</a>
+      <a href="#market">السوق</a>
+      <a href="#business">الأعمال</a>
+      <a href="#ai">المساعد الذكي</a>
     </nav>
+
     <button class="btn" id="loginBtn">دخول / حساب</button>
   </div>
 </header>
 
 <main class="container">
+
   <section class="hero" id="home">
     <span class="eyebrow">منصة تجمع التعلّم والفرص والأعمال</span>
-    <h1><span>ZENORA</span><br>مساحة واحدة لكل الفرص.</h1>
-    <p>تعلّم مهارة جديدة، اكتشف منتجات وخدمات، وطوّر مشروعك. مكان واحد يربط الأفراد والشركات بالتعلّم والتعاون والفرص.</p>
-    <div class="hero-actions"><a class="btn gold" href="#learn">ابدأ التعلّم</a><a class="btn" href="#market">اكتشف المنصة</a></div>
+
+    <h1>
+      <span>ZENORA</span><br>
+      مساحة واحدة لكل الفرص.
+    </h1>
+
+    <p>
+      تعلّم مهارة جديدة، اكتشف منتجات وخدمات، وطوّر مشروعك.
+      مكان واحد يربط الأفراد والشركات بالتعلّم والتعاون والفرص.
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn gold" href="#learn">ابدأ التعلّم</a>
+      <a class="btn" href="#market">اكتشف المنصة</a>
+    </div>
   </section>
 
   <section>
-    <div class="section-head"><div><h2>اكتشف ZENORA</h2><p>أربعة مسارات تعمل معاً في منصة واحدة.</p></div></div>
+    <div class="section-head">
+      <div>
+        <h2>اكتشف ZENORA</h2>
+        <p>أربعة مسارات تعمل معاً في منصة واحدة.</p>
+      </div>
+    </div>
+
     <div class="grid">
-      <article class="card"><div class="icon">📚</div><h3>ZENORA LEARN</h3><p>تعلّم اللغات والمهارات من خلال دروس وأنشطة تفاعلية.</p><a class="btn" href="#learn">استكشف التعلّم</a></article>
-      <article class="card"><div class="icon">🛍️</div><h3>ZENORA MARKET</h3><p>اكتشف المنتجات والخدمات والمشاريع المعروضة.</p><a class="btn" href="#market">زيارة السوق</a></article>
-      <article class="card"><div class="icon">💼</div><h3>ZENORA BUSINESS</h3><p>مساحة تعريفية للشركات وأصحاب المشاريع والتعاون.</p><a class="btn" href="#business">استكشف الأعمال</a></article>
+      <article class="card">
+        <div class="icon">📚</div>
+        <h3>ZENORA LEARN</h3>
+        <p>تعلّم اللغات والمهارات من خلال دروس وأنشطة تفاعلية.</p>
+        <a class="btn" href="#learn">استكشف التعلّم</a>
+      </article>
+
+      <article class="card">
+        <div class="icon">🛍️</div>
+        <h3>ZENORA MARKET</h3>
+        <p>اكتشف المنتجات والخدمات والمشاريع المعروضة.</p>
+        <a class="btn" href="#market">زيارة السوق</a>
+      </article>
+
+      <article class="card">
+        <div class="icon">💼</div>
+        <h3>ZENORA BUSINESS</h3>
+        <p>مساحة تعريفية للشركات وأصحاب المشاريع والتعاون.</p>
+        <a class="btn" href="#business">استكشف الأعمال</a>
+      </article>
     </div>
   </section>
 
   <section id="learn">
-    <div class="section-head"><div><h2>📚 ZENORA LEARN</h2><p>ابدأ بخطوة صغيرة نحو لغة أو مهارة جديدة.</p></div></div>
+    <div class="section-head">
+      <div>
+        <h2>📚 ZENORA LEARN</h2>
+        <p>ابدأ بخطوة صغيرة نحو لغة أو مهارة جديدة.</p>
+      </div>
+    </div>
+
     <div class="learn-box">
-      <div class="panel"><h3>اختر لغة للتعلّم</h3><div class="chips" id="languageChips"><button class="chip active" data-lang="الإنجليزية">الإنجليزية</button><button class="chip" data-lang="الفرنسية">الفرنسية</button><button class="chip" data-lang="الإسبانية">الإسبانية</button><button class="chip" data-lang="الألمانية">الألمانية</button></div><p class="notice">هذه نسخة تجريبية للواجهة؛ ستضاف الدروس والحسابات التعليمية في مراحل لاحقة.</p></div>
-      <div class="panel"><h3>بطاقة تعلّم اليوم</h3><p id="lessonTitle">الإنجليزية — التحية والتعارف</p><p class="muted" id="lessonText">Hello = مرحباً<br>How are you? = كيف حالك؟<br>My name is… = اسمي…</p><button class="btn gold" id="newLesson">اعرض بطاقة أخرى</button></div>
+
+      <div class="panel">
+        <h3>اختر لغة للتعلّم</h3>
+
+        <div class="chips" id="languageChips">
+          <button class="chip active" data-lang="الإنجليزية">الإنجليزية</button>
+          <button class="chip" data-lang="الفرنسية">الفرنسية</button>
+          <button class="chip" data-lang="الإسبانية">الإسبانية</button>
+          <button class="chip" data-lang="الألمانية">الألمانية</button>
+        </div>
+
+        <p class="notice">
+          هذه نسخة تجريبية للواجهة؛ ستضاف الدروس والحسابات التعليمية في مراحل لاحقة.
+        </p>
+      </div>
+
+      <div class="panel">
+        <h3>بطاقة تعلّم اليوم</h3>
+
+        <p id="lessonTitle">الإنجليزية — التحية والتعارف</p>
+
+        <p class="muted" id="lessonText">
+          Hello = مرحباً<br>
+          How are you? = كيف حالك؟<br>
+          My name is… = اسمي…
+        </p>
+
+        <button class="btn gold" id="newLesson">اعرض بطاقة أخرى</button>
+      </div>
+
     </div>
   </section>
 
   <section id="market">
-    <div class="section-head"><div><h2>🛍️ ZENORA MARKET</h2><p>نماذج توضيحية لكيفية عرض المنتجات والخدمات.</p></div></div>
+    <div class="section-head">
+      <div>
+        <h2>🛍️ ZENORA MARKET</h2>
+        <p>نماذج توضيحية لكيفية عرض المنتجات والخدمات.</p>
+      </div>
+    </div>
+
     <div class="grid">
-      <article class="card market-card"><span class="badge">منتجات</span><h3>منتجات إبداعية</h3><p>مساحة لعرض المنتجات اليدوية والتصاميم.</p><button class="btn" onclick="demoAlert()">قريباً</button></article>
-      <article class="card market-card"><span class="badge">خدمات</span><h3>خدمات مستقلة</h3><p>اكتشف خدمات التصميم والترجمة والتسويق.</p><button class="btn" onclick="demoAlert()">قريباً</button></article>
-      <article class="card market-card"><span class="badge">مشاريع</span><h3>مشاريع ناشئة</h3><p>تعرّف على أفكار ومشاريع جديدة.</p><button class="btn" onclick="demoAlert()">قريباً</button></article>
+      <article class="card market-card">
+        <span class="badge">منتجات</span>
+        <h3>منتجات إبداعية</h3>
+        <p>مساحة لعرض المنتجات اليدوية والتصاميم.</p>
+        <button class="btn" onclick="demoAlert()">قريباً</button>
+      </article>
+
+      <article class="card market-card">
+        <span class="badge">خدمات</span>
+        <h3>خدمات مستقلة</h3>
+        <p>اكتشف خدمات التصميم والترجمة والتسويق.</p>
+        <button class="btn" onclick="demoAlert()">قريباً</button>
+      </article>
+
+      <article class="card market-card">
+        <span class="badge">مشاريع</span>
+        <h3>مشاريع ناشئة</h3>
+        <p>تعرّف على أفكار ومشاريع جديدة.</p>
+        <button class="btn" onclick="demoAlert()">قريباً</button>
+      </article>
     </div>
   </section>
 
   <section id="business">
-    <div class="section-head"><div><h2>💼 ZENORA BUSINESS</h2><p>مساحة مخصصة للتعريف بالشركات والمشاريع.</p></div></div>
+    <div class="section-head">
+      <div>
+        <h2>💼 ZENORA BUSINESS</h2>
+        <p>مساحة مخصصة للتعريف بالشركات والمشاريع.</p>
+      </div>
+    </div>
+
     <div class="grid">
-      <article class="card"><div class="icon">🏢</div><h3>ملف تعريفي</h3><p>صفحة تعرض نشاط الشركة وخدماتها ومعلوماتها.</p></article>
-      <article class="card"><div class="icon">🤝</div><h3>فرص التعاون</h3><p>اكتشاف فرص الشراكة والتعاون بين المشاريع.</p></article>
-      <article class="card"><div class="icon">📣</div><h3>عرض مشروعك</h3><p>التعريف بفكرة مشروعك أمام مجتمع المنصة.</p></article>
+      <article class="card">
+        <div class="icon">🏢</div>
+        <h3>ملف تعريفي</h3>
+        <p>صفحة تعرض نشاط الشركة وخدماتها ومعلوماتها.</p>
+      </article>
+
+      <article class="card">
+        <div class="icon">🤝</div>
+        <h3>فرص التعاون</h3>
+        <p>اكتشاف فرص الشراكة والتعاون بين المشاريع.</p>
+      </article>
+
+      <article class="card">
+        <div class="icon">📣</div>
+        <h3>عرض مشروعك</h3>
+        <p>التعريف بفكرة مشروعك أمام مجتمع المنصة.</p>
+      </article>
     </div>
   </section>
 
   <section id="ai">
-    <div class="section-head"><div><h2>🤖 ZENORA AI</h2><p>مساعد شامل، مع مساحة متخصصة لتعلّم اللغات.</p></div></div>
+    <div class="section-head">
+      <div>
+        <h2>🤖 ZENORA AI</h2>
+        <p>مساعد شامل، مع مساحة متخصصة لتعلّم اللغات.</p>
+      </div>
+    </div>
+
     <div class="panel">
       <h3>اختاري طريقة المساعدة</h3>
+
       <div class="chips" id="aiModes">
-        <button class="chip active" data-mode="general">المساعد الشامل</button>
-        <button class="chip" data-mode="language">مدرّب اللغات</button>
+        <button class="chip active" data-mode="general">
+          المساعد الشامل
+        </button>
+
+        <button class="chip" data-mode="language">
+          مدرّب اللغات
+        </button>
       </div>
-      <p class="muted" id="modeDescription">اسألي عن الدراسة، الأفكار، المشاريع، التسويق أو المهارات.</p>
+
+      <p class="muted" id="modeDescription">
+        اسألي عن الدراسة، الأفكار، المشاريع، التسويق أو المهارات.
+      </p>
+
       <label for="question">ما الذي تريدين المساعدة فيه؟</label>
-      <input class="field" id="question" placeholder="مثلاً: ساعدني في تنظيم فكرة مشروعي">
+
+      <input
+        class="field"
+        id="question"
+        placeholder="مثلاً: ساعدني في تنظيم فكرة مشروعي"
+        autocomplete="off"
+      >
+
       <div class="chips" id="promptIdeas">
-        <button class="chip" data-prompt="ساعدني في تطوير فكرة مشروع صغير">تطوير مشروع</button>
-        <button class="chip" data-prompt="اقترح لي خطة لتعلّم الإنجليزية">تعلّم الإنجليزية</button>
-        <button class="chip" data-prompt="اشرح لي كيف أكتب سيرة ذاتية">كتابة سيرة ذاتية</button>
+        <button class="chip" data-prompt="ساعدني في تطوير فكرة مشروع صغير">
+          تطوير مشروع
+        </button>
+
+        <button class="chip" data-prompt="اقترح لي خطة لتعلّم الإنجليزية">
+          تعلّم الإنجليزية
+        </button>
+
+        <button class="chip" data-prompt="اشرح لي كيف أكتب سيرة ذاتية">
+          كتابة سيرة ذاتية
+        </button>
       </div>
-      <button class="btn gold" id="askBtn" style="margin-top:14px">إرسال</button>
-      <div class="result" id="answer" aria-live="polite">مرحباً بك في ZENORA AI. اختاري نوع المساعدة واكتبي سؤالك.</div>
-      <p class="notice">تنبيه: هذه واجهة تجريبية تفاعلية وليست متصلة بعد بذكاء اصطناعي حقيقي. سنضيف الاتصال الآمن عبر خادم خلفي لاحقاً، ولن نضع أي مفتاح API في ملف GitHub العام.</p>
+
+      <button class="btn gold" id="askBtn" style="margin-top:14px">
+        إرسال
+      </button>
+
+      <div class="result" id="answer" aria-live="polite">
+        مرحباً بك في ZENORA AI. اختاري نوع المساعدة واكتبي سؤالك.
+      </div>
+
+      <p class="notice">
+        ZENORA AI متصلة بالخادم الخلفي. لا تضعي أي مفتاح API في هذا الملف.
+      </p>
     </div>
   </section>
+
 </main>
 
-<footer><div class="container">© 2026 ZENORA — CONNECT • DISCOVER • GROW<br>نسخة تجريبية أولى قابلة للتطوير.</div></footer>
+<footer>
+  <div class="container">
+    © 2026 ZENORA — CONNECT • DISCOVER • GROW
+    <br>
+    نسخة تجريبية أولى قابلة للتطوير.
+  </div>
+</footer>
 
 <div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal-box"><button class="close" id="closeModal" aria-label="إغلاق">×</button><h3 id="modalTitle">مرحباً بك في ZENORA</h3><p class="muted">واجهة تسجيل تجريبية. إنشاء الحسابات الفعلية يحتاج إلى ربط خدمة آمنة لاحقاً.</p><label>البريد الإلكتروني</label><input class="field" type="email" placeholder="name@example.com"><label>كلمة المرور</label><input class="field" type="password" placeholder="••••••••"><button class="btn gold" onclick="alert('هذه واجهة تجريبية فقط. سيتم تفعيل التسجيل في مرحلة لاحقة.')">متابعة تجريبية</button></div>
+  <div class="modal-box">
+
+    <button class="close" id="closeModal" aria-label="إغلاق">×</button>
+
+    <h3 id="modalTitle">مرحباً بك في ZENORA</h3>
+
+    <p class="muted">
+      واجهة تسجيل تجريبية. إنشاء الحسابات الفعلية يحتاج إلى ربط خدمة آمنة لاحقاً.
+    </p>
+
+    <label>البريد الإلكتروني</label>
+    <input class="field" type="email" placeholder="name@example.com">
+
+    <label>كلمة المرور</label>
+    <input class="field" type="password" placeholder="••••••••">
+
+    <button class="btn gold" onclick="alert('هذه واجهة تجريبية فقط. سيتم تفعيل التسجيل في مرحلة لاحقة.')">
+      متابعة تجريبية
+    </button>
+
+  </div>
 </div>
 
 <script>
-  const modal=document.getElementById('loginModal');
-  document.getElementById('loginBtn').addEventListener('click',()=>modal.classList.add('show'));
-  document.getElementById('closeModal').addEventListener('click',()=>modal.classList.remove('show'));
-  modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
-  document.querySelectorAll('.chip').forEach(btn=>btn.addEventListener('click',()=>{
-    document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));btn.classList.add('active');
-    document.getElementById('lessonTitle').textContent=btn.dataset.lang+' — بطاقة تعلّم تمهيدية';
-    document.getElementById('lessonText').innerHTML='اخترنا لك مسار '+btn.dataset.lang+'.<br>ستضاف المفردات والدروس والتمارين الخاصة بهذه اللغة قريباً.';
-  }));
-  document.getElementById('newLesson').addEventListener('click',()=>{
-    const cards=[['التحية','Hello = مرحباً<br>Good morning = صباح الخير<br>Thank you = شكراً'],['التعارف','What is your name? = ما اسمك؟<br>Nice to meet you = سعيد بلقائك<br>I am from… = أنا من…'],['الحياة اليومية','Today = اليوم<br>Tomorrow = غداً<br>Every day = كل يوم']];
-    const c=cards[Math.floor(Math.random()*cards.length)];document.getElementById('lessonTitle').textContent='الإنجليزية — '+c[0];document.getElementById('lessonText').innerHTML=c[1];
+  // إعدادات ZENORA
+  const API_URL = "https://zenora-backend-k01z.onrender.com";
+
+  const modal = document.getElementById("loginModal");
+  const questionInput = document.getElementById("question");
+  const answerBox = document.getElementById("answer");
+  const askButton = document.getElementById("askBtn");
+
+  let aiMode = "general";
+  let isSending = false;
+
+  // نافذة تسجيل الدخول
+  document.getElementById("loginBtn").addEventListener("click", () => {
+    modal.classList.add("show");
   });
-  let aiMode='general';
-  const modeDescription=document.getElementById('modeDescription');
-  const questionInput=document.getElementById('question');
-  document.querySelectorAll('#aiModes .chip').forEach(btn=>btn.addEventListener('click',()=>{
-    document.querySelectorAll('#aiModes .chip').forEach(x=>x.classList.remove('active'));
-    btn.classList.add('active');
-    aiMode=btn.dataset.mode;
-    if(aiMode==='language'){
-      modeDescription.textContent='تدرّبي على المفردات والقواعد والكتابة والمحادثة باللغات المختلفة.';
-      questionInput.placeholder='مثلاً: اختبرني في مفردات اللغة الإنجليزية';
-    }else{
-      modeDescription.textContent='اسألي عن الدراسة، الأفكار، المشاريع، التسويق أو المهارات.';
-      questionInput.placeholder='مثلاً: ساعدني في تنظيم فكرة مشروعي';
+
+  document.getElementById("closeModal").addEventListener("click", () => {
+    modal.classList.remove("show");
+  });
+
+  modal.addEventListener("click", event => {
+    if (event.target === modal) {
+      modal.classList.remove("show");
     }
-  }));
-  document.querySelectorAll('#promptIdeas .chip').forEach(btn=>btn.addEventListener('click',()=>{
-    questionInput.value=btn.dataset.prompt;
-    questionInput.focus();
-  }));
-const API_URL = "https://zenora-backend-k01z.onrender.com";
+  });
 
-document.getElementById('askBtn').addEventListener('click', async () => {
-  const q = questionInput.value.trim();
-  const answer = document.getElementById('answer');
-  const button = document.getElementById('askBtn');
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      modal.classList.remove("show");
+    }
+  });
 
-  if (!q) {
-    answer.textContent = "اكتبي سؤالك أولاً.";
-    return;
-  }
+  // اختيار اللغة
+  document.querySelectorAll("#languageChips .chip").forEach(button => {
+    button.addEventListener("click", () => {
 
-  button.disabled = true;
-  button.textContent = "جارٍ الاتصال...";
-  answer.textContent = "ZENORA تتصل بالخادم...";
+      document.querySelectorAll("#languageChips .chip").forEach(item => {
+        item.classList.remove("active");
+      });
 
-  try {
-    const response = await fetch(`${API_URL}/api/chat`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        message: q,
-        mode: aiMode
-      })
+      button.classList.add("active");
+
+      const language = button.dataset.lang;
+
+      document.getElementById("lessonTitle").textContent =
+        language + " — بطاقة تعلّم تمهيدية";
+
+      document.getElementById("lessonText").innerHTML =
+        "اخترنا لك مسار " + language +
+        ".<br>ستضاف المفردات والدروس والتمارين الخاصة بهذه اللغة قريباً.";
+    });
+  });
+
+  // بطاقات التعلّم
+  document.getElementById("newLesson").addEventListener("click", () => {
+
+    const cards = [
+      [
+        "التحية",
+        "Hello = مرحباً<br>Good morning = صباح الخير<br>Thank you = شكراً"
+      ],
+      [
+        "التعارف",
+        "What is your name? = ما اسمك؟<br>Nice to meet you = سعيد بلقائك<br>I am from… = أنا من…"
+      ],
+      [
+        "الحياة اليومية",
+        "Today = اليوم<br>Tomorrow = غداً<br>Every day = كل يوم"
+      ]
+    ];
+
+    const card = cards[Math.floor(Math.random() * cards.length)];
+
+    const selectedLanguage =
+      document.querySelector("#languageChips .chip.active").dataset.lang;
+
+    document.getElementById("lessonTitle").textContent =
+      selectedLanguage + " — " + card[0];
+
+    document.getElementById("lessonText").innerHTML = card[1];
+  });
+
+  // اختيار وضع الذكاء الاصطناعي
+  const modeDescription = document.getElementById("modeDescription");
+
+  document.querySelectorAll("#aiModes .chip").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+      document.querySelectorAll("#aiModes .chip").forEach(item => {
+        item.classList.remove("active");
+      });
+
+      button.classList.add("active");
+
+      aiMode = button.dataset.mode;
+
+      if (aiMode === "language") {
+
+        modeDescription.textContent =
+          "تدرّبي على المفردات والقواعد والكتابة والمحادثة باللغات المختلفة.";
+
+        questionInput.placeholder =
+          "مثلاً: اختبرني في مفردات اللغة الإنجليزية";
+
+      } else {
+
+        modeDescription.textContent =
+          "اسألي عن الدراسة، الأفكار، المشاريع، التسويق أو المهارات.";
+
+        questionInput.placeholder =
+          "مثلاً: ساعدني في تنظيم فكرة مشروعي";
+      }
+    });
+  });
+
+  // اقتراحات الأسئلة
+  document.querySelectorAll("#promptIdeas .chip").forEach(button => {
+
+    button.addEventListener("click", () => {
+      questionInput.value = button.dataset.prompt;
+      questionInput.focus();
     });
 
-    const data = await response.json();
+  });
 
-    if (!response.ok) {
-      answer.textContent = data.message || data.error || "الخدمة غير مفعّلة بعد.";
+  // إرسال السؤال إلى ZENORA AI
+  async function sendMessage() {
+
+    const question = questionInput.value.trim();
+
+    if (isSending) return;
+
+    if (!question) {
+      answerBox.textContent = "اكتبي سؤالك أولاً.";
+      questionInput.focus();
       return;
     }
 
-    answer.textContent = data.reply || data.message || "تم استلام طلبك.";
+    isSending = true;
 
-  } catch (error) {
-    answer.textContent = "تعذر الاتصال بالخادم. حاولي مرة أخرى.";
-  } finally {
-    button.disabled = false;
-    button.textContent = "إرسال";
+    askButton.disabled = true;
+    askButton.textContent = "جارٍ الاتصال...";
+
+    answerBox.textContent = "ZENORA AI تفكر الآن...";
+
+    try {
+
+      const response = await fetch(`${API_URL}/api/chat`, {
+
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+          message: question,
+          mode: aiMode
+        })
+
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+
+        answerBox.textContent =
+          data.error ||
+          data.message ||
+          "حدث خطأ أثناء معالجة السؤال.";
+
+        return;
+      }
+
+      // قراءة الإجابة الصحيحة من الخادم
+      answerBox.textContent =
+        data.answer ||
+        data.reply ||
+        data.message ||
+        "تم استلام طلبك.";
+
+    } catch (error) {
+
+      console.error("ZENORA AI Error:", error);
+
+      answerBox.textContent =
+        "تعذر الاتصال بالخادم. تحققي من الإنترنت وحاولي مرة أخرى.";
+
+    } finally {
+
+      isSending = false;
+
+      askButton.disabled = false;
+      askButton.textContent = "إرسال";
+
+    }
   }
-});
+
+  // الضغط على زر الإرسال
+  askButton.addEventListener("click", sendMessage);
+
+  // الضغط على Enter للإرسال
+  questionInput.addEventListener("keydown", event => {
+
+    if (event.key === "Enter") {
+      event.preventDefault();
+      sendMessage();
+    }
+
+  });
+
+  // تنبيه العناصر التي لم تفعل بعد
+  function demoAlert() {
+    alert("هذه الخدمة ستكون متاحة قريباً في ZENORA.");
+  }
+
+</script>
+
+</body>
+</html>
